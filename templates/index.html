@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TalentLens — HR Resume Evaluation & Candidate Screening Studio</title>
+  <!-- Bootstrap 5 (grid & utilities) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Typography: Plus Jakarta Sans, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Studio Theme -->
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="saas-shell">
+    <!-- ⇢ LEFT WHITE SIDEBAR (ApplyPass-inspired pattern in Obsidian & White) -->
+    <aside class="saas-sidebar" aria-label="Primary Navigation">
+      <div>
+        <div class="saas-brand" onclick="navigateTo('intake')">
+          <div class="saas-brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <span class="saas-brand-name">talentlens</span>
+        </div>
+
+        <nav class="saas-nav">
+          <button type="button" class="saas-nav-pill is-active" data-nav="intake" onclick="navigateTo('intake')">
+            <span class="saas-nav-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              <span>New Screening</span>
+            </span>
+          </button>
+
+          <button type="button" class="saas-nav-pill" data-nav="dashboard" onclick="navigateTo('dashboard')">
+            <span class="saas-nav-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              <span>Dashboard</span>
+            </span>
+            <span id="sidebarScoreChip" class="saas-score-chip d-none">--/100</span>
+          </button>
+
+          <button type="button" class="saas-nav-pill" data-nav="skills" onclick="navigateTo('skills')">
+            <span class="saas-nav-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              <span>Skills Matrix</span>
+            </span>
+          </button>
+
+          <button type="button" class="saas-nav-pill" data-nav="github" onclick="navigateTo('github')">
+            <span class="saas-nav-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              <span>GitHub Projects</span>
+            </span>
+          </button>
+
+          <button type="button" class="saas-nav-pill" data-nav="decision" onclick="navigateTo('decision')">
+            <span class="saas-nav-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <span>HR Decision</span>
+            </span>
+          </button>
+
+          <button type="button" class="saas-nav-pill" data-nav="assistant" onclick="navigateTo('assistant')">
+            <span class="saas-nav-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              <span>AI Assistant</span>
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Callout Card (matching reference sidebar footer card) -->
+      <div class="saas-sidebar-callout">
+        <div class="saas-callout-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+          </svg>
+        </div>
+        <div class="saas-callout-title">HR Screening Ready</div>
+        <p class="saas-callout-desc">
+          Auto-extracts GitHub repos, ATS fit, and drafts candidate decision emails.
+        </p>
+        <button type="button" class="btn btn-obsidian btn-sm w-100 rounded-pill" onclick="navigateTo('intake')">
+          New Evaluation
+        </button>
+      </div>
+    </aside>
+
+    <!-- ⇢ RIGHT MAIN WORKSPACE -->
+    <div class="saas-main">
+      <!-- Clean Top Utility Bar -->
+      <header class="saas-topbar">
+        <div class="d-flex align-items-center gap-3">
+          <span class="saas-greeting" id="topbarGreeting">Good Afternoon, HR Team!</span>
+          <span id="headerCandidatePill" class="badge rounded-pill text-bg-dark d-none">
+            <span id="headerCandidateText">Candidate Loaded</span>
+          </span>
+        </div>
+
+        <div class="saas-topbar-right">
+          <span id="headerDefaultBadge" class="d-none d-md-inline-flex align-items-center gap-2 small text-muted-ink">
+            <span class="studio-badge-dot"></span>
+            ATS + GitHub + HR Email
+          </span>
+
+          <button
+            type="button"
+            class="saas-icon-btn"
+            title="View Analysis Pipeline Log"
+            onclick="navigateTo('analyzing')"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          </button>
+
+          <button
+            id="newEvalHeaderBtn"
+            type="button"
+            class="btn btn-sm btn-outline-obsidian rounded-pill px-3 d-none"
+            onclick="navigateTo('intake')"
+          >
+            + New Screening
+          </button>
+
+          <div class="saas-avatar" title="HR Recruiter">HR</div>
+        </div>
+      </header>
+
+      <!-- Non-Scrolling Stage -->
+      <main class="saas-stage">
+        <!-- ⇢ ROUTE 1: INTAKE / UPLOAD VIEW -->
+        <div id="view-intake" class="route-panel view-enter">
+          <div class="saas-banner">
+            <div class="d-flex align-items-center gap-3">
+              <div class="saas-banner-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+              </div>
+              <div>
+                <h2 class="section-title mb-0">Start a Candidate Evaluation</h2>
+                <p class="section-subtitle mb-0">Upload the candidate resume PDF and role description to run the live ATS &amp; GitHub pipeline.</p>
+              </div>
+            </div>
+          </div>
+
+          <section class="studio-card studio-card-elevated">
+            <form id="uploadForm" class="row g-3" autocomplete="off">
+              <div class="col-lg-5">
+                <div class="input-panel h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <label for="resumeFileInput" class="studio-label">
+                      Candidate Resume(s) <span class="label-req">1 or more PDFs</span>
+                    </label>
+                    <div class="file-drop-zone">
+                      <input
+                        id="resumeFileInput"
+                        class="form-control studio-input studio-file-input"
+                        type="file"
+                        name="resume"
+                        accept=".pdf"
+                        multiple
+                        required
+                      />
+                      <div id="selectedResumesInfo" class="selected-files-info d-none mt-2"></div>
+                      <p class="field-hint mt-2 mb-0">
+                        Select one or multiple PDF resumes to evaluate and rank candidates together.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="mt-3">
+                    <label for="githubUrlInput" class="studio-label">
+                      GitHub Profile or Repository URL(s) <span class="label-opt">Optional</span>
+                    </label>
+                    <textarea
+                      id="githubUrlInput"
+                      name="github_url"
+                      class="form-control studio-input font-mono-sm"
+                      rows="2"
+                      placeholder="https://github.com/username or https://github.com/owner/repo"
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-7">
+                <div class="input-panel h-100">
+                  <label for="jdFileInput" class="studio-label">
+                    Job Description <span class="label-req">PDF or Text</span>
+                  </label>
+                  <input id="jdFileInput" class="form-control studio-input studio-file-input" type="file" name="jobdesc" accept=".pdf" />
+
+                  <div class="divider-or my-2">
+                    <span>OR PASTE ROLE DESCRIPTION</span>
+                  </div>
+
+                  <label for="jdTextInput" class="studio-label">Job Description Text</label>
+                  <textarea
+                    id="jdTextInput"
+                    name="jobdesc_text"
+                    class="form-control studio-input"
+                    rows="5"
+                    placeholder="Paste the role requirements, responsibilities, and preferred qualifications here…"
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-3 pt-2 border-top-subtle">
+                <span class="field-hint mb-0">Live-streamed evaluation with Arthi AI ATS &amp; GitHub project scoring</span>
+                <div class="d-flex align-items-center gap-3">
+                  <div id="loadingSpinner" class="d-flex align-items-center gap-2 d-none">
+                    <div class="spinner-border spinner-border-sm text-dark" role="status"></div>
+                    <span class="small text-muted-ink">Starting pipeline…</span>
+                  </div>
+                  <button id="analyzeBtn" type="submit" class="btn btn-obsidian rounded-pill px-4 py-2">
+                    <span>Run Evaluation</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- ⇢ ROUTE 2: LIVE ANALYSIS PROCESS VIEW -->
+        <div id="view-analyzing" class="route-panel d-none view-enter">
+          <div class="studio-container-narrow mx-auto">
+            <section id="analysisStepsPanel" class="studio-card studio-card-elevated">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div class="d-flex align-items-center gap-2">
+                  <span id="stepsHeaderDot" class="thinking-dot"></span>
+                  <div>
+                    <span class="section-kicker d-block">Live Pipeline</span>
+                    <h3 id="stepsHeaderTitle" class="section-title mb-0">Analyzing candidate profile…</h3>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <button id="toggleStepsBtn" type="button" class="btn btn-sm btn-ghost-slate rounded-pill" onclick="toggleAnalysisSteps()">
+                    Hide steps
+                  </button>
+                  <button id="backToIntakeBtn" type="button" class="btn btn-sm btn-outline-obsidian rounded-pill" onclick="navigateTo('intake')">
+                    ← Back
+                  </button>
+                </div>
+              </div>
+
+              <div id="analysisStepsList" class="analysis-steps-list"></div>
+
+              <div id="analysisCompleteBar" class="d-flex justify-content-end align-items-center gap-2 mt-4 pt-3 border-top-subtle d-none">
+                <button id="viewDashboardBtn" type="button" class="btn btn-obsidian rounded-pill px-4" onclick="navigateTo('dashboard')">
+                  Open Evaluation Dashboard →
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- ⇢ ROUTE 3+: EVALUATION DASHBOARD & TABS -->
+        <div id="results" class="route-panel d-none">
+          <!-- Candidate Ranking Switcher (shown when 2+ resumes evaluated) -->
+          <div id="candidateLeaderboardBar" class="candidate-leaderboard d-none mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="section-kicker mb-0">Candidate Ranking (Click to Switch)</span>
+              <span id="candidateCountLabel" class="small text-muted-ink font-mono-sm"></span>
+            </div>
+            <div id="candidateLeaderboardList" class="candidate-pill-row"></div>
+          </div>
+
+          <!-- Top Banner inside Dashboard -->
+          <div class="saas-banner">
+            <div class="d-flex align-items-center gap-3">
+              <div class="saas-banner-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
+              </div>
+              <div>
+                <h2 id="bannerCandidateTitle" class="section-title mb-0">Candidate Evaluation Complete</h2>
+                <p id="bannerCandidateSub" class="section-subtitle mb-0">Review ATS compatibility, GitHub code proof, and send your HR decision email.</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-obsidian rounded-pill px-4" onclick="navigateTo('decision')">
+              HR Decision &amp; Email →
+            </button>
+          </div>
+
+          <!-- Underline Tabs (synced with Sidebar & Hash Routes) -->
+          <div class="saas-tabs-bar">
+            <div class="saas-tabs" role="tablist">
+              <button type="button" class="saas-tab is-active" data-route="dashboard" onclick="navigateTo('dashboard')">Overview</button>
+              <button type="button" class="saas-tab" data-route="skills" onclick="navigateTo('skills')">Skills Matrix</button>
+              <button type="button" class="saas-tab" data-route="github" onclick="navigateTo('github')">GitHub Projects</button>
+              <button type="button" class="saas-tab" data-route="decision" onclick="navigateTo('decision')">HR Decision &amp; Email</button>
+              <button type="button" class="saas-tab" data-route="assistant" onclick="navigateTo('assistant')">AI Assistant</button>
+            </div>
+          </div>
+
+          <!-- ROUTE: DASHBOARD OVERVIEW -->
+          <div id="route-dashboard" class="route-subpanel view-enter">
+            <div class="row g-4">
+              <div class="col-xl-4 col-lg-5">
+                <section class="studio-card h-100">
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div>
+                      <span class="section-kicker">Match Score</span>
+                      <h3 class="section-title mb-0">ATS Compatibility</h3>
+                    </div>
+                    <span id="atsVerdictPill" class="verdict-pill d-none"></span>
+                  </div>
+
+                  <div class="ats-gauge-wrap my-3">
+                    <svg class="ats-gauge-svg" viewBox="0 0 160 160" aria-hidden="true">
+                      <circle class="ats-gauge-track" cx="80" cy="80" r="66"></circle>
+                      <circle id="atsGaugeProgress" class="ats-gauge-progress" cx="80" cy="80" r="66"></circle>
+                    </svg>
+                    <div class="ats-gauge-center">
+                      <div id="atsScore" class="ats-score-number">0%</div>
+                      <div class="ats-score-caption">Overall Fit</div>
+                    </div>
+                  </div>
+
+                  <div id="scoreBreakdown" class="row g-2 mt-2 d-none">
+                    <div class="col-6">
+                      <div class="metric-tile">
+                        <span class="metric-label">Skills (70%)</span>
+                        <span id="skillMatchScore" class="metric-value">0%</span>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="metric-tile">
+                        <span class="metric-label">Experience (20%)</span>
+                        <span id="expMatchScore" class="metric-value">0%</span>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="metric-tile">
+                        <span class="metric-label">Projects (10%)</span>
+                        <span id="projMatchScore" class="metric-value">0%</span>
+                      </div>
+                    </div>
+                    <div id="githubBreakdownCol" class="col-6 d-none">
+                      <div class="metric-tile metric-tile-accent">
+                        <span class="metric-label">GitHub Match</span>
+                        <span id="githubMatchScore" class="metric-value">0%</span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <div class="col-xl-8 col-lg-7">
+                <div class="row g-4 h-100">
+                  <div class="col-12">
+                    <section class="studio-card">
+                      <div class="mb-2">
+                        <span class="section-kicker">Executive Brief</span>
+                        <h3 class="section-title mb-0">Candidate Summary</h3>
+                      </div>
+                      <p id="summary" class="summary-prose mb-0"></p>
+                    </section>
+                  </div>
+
+                  <div class="col-md-6">
+                    <section class="studio-card h-100">
+                      <div class="mb-2">
+                        <span class="section-kicker">Gaps</span>
+                        <h3 class="section-title mb-0">Missing / Mismatched Skills</h3>
+                      </div>
+                      <ul id="missingSkills" class="list-group list-group-flush studio-list"></ul>
+                    </section>
+                  </div>
+
+                  <div class="col-md-6">
+                    <section class="studio-card h-100">
+                      <div class="mb-2">
+                        <span class="section-kicker">Coaching</span>
+                        <h3 class="section-title mb-0">Suggested Improvements</h3>
+                      </div>
+                      <ul id="improvements" class="list-group list-group-flush studio-list"></ul>
+                    </section>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROUTE: SKILLS MATRIX -->
+          <div id="route-skills" class="route-subpanel d-none view-enter">
+            <section id="skillsSection" class="studio-card d-none">
+              <div class="mb-3">
+                <span class="section-kicker">Competency Matrix</span>
+                <h3 class="section-title mb-0">Skills Overview</h3>
+              </div>
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <h5 class="matrix-col-title">Resume Skills</h5>
+                  <ul id="resumeSkills" class="list-group list-group-flush studio-list"></ul>
+                </div>
+                <div class="col-md-6">
+                  <h5 class="matrix-col-title">JD Required Skills</h5>
+                  <ul id="jdSkills" class="list-group list-group-flush studio-list"></ul>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- ROUTE: GITHUB PROJECTS -->
+          <div id="route-github" class="route-subpanel d-none view-enter">
+            <section id="githubSection" class="studio-card">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                  <span class="section-kicker">Code Proof</span>
+                  <h3 class="section-title mb-0">GitHub Projects Match</h3>
+                </div>
+                <span id="githubScoreBadge" class="score-pill d-none"></span>
+              </div>
+
+              <div class="input-group mb-2">
+                <input
+                  id="githubInlineInput"
+                  type="text"
+                  class="form-control studio-input font-mono-sm"
+                  placeholder="Enter GitHub profile URL, username, or repo URL(s)…"
+                />
+                <button id="analyzeGithubBtn" type="button" class="btn btn-obsidian px-4" onclick="analyzeGithubProjects()">
+                  Analyze GitHub
+                </button>
+              </div>
+              <p class="field-hint mb-3">
+                Matches public GitHub repositories against the analyzed Job Description and updates the project score.
+              </p>
+
+              <div id="githubLoading" class="d-flex align-items-center gap-2 my-3 d-none">
+                <div class="spinner-border spinner-border-sm text-dark" role="status"></div>
+                <span class="small text-muted-ink">Fetching and matching GitHub repositories…</span>
+              </div>
+
+              <div id="githubError" class="alert alert-danger py-2 px-3 small d-none" role="alert"></div>
+
+              <div id="githubResults" class="d-none">
+                <div class="row g-3 mb-3">
+                  <div class="col-md-4">
+                    <div class="metric-tile">
+                      <span class="metric-label">Overall Project Score</span>
+                      <span id="ghOverallScore" class="metric-value">0%</span>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="metric-tile">
+                      <span class="metric-label">JD Skill Coverage</span>
+                      <span id="ghCoverageScore" class="metric-value">0%</span>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="metric-tile">
+                      <span class="metric-label">Top Repos Avg</span>
+                      <span id="ghTopAvgScore" class="metric-value">0%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <p id="githubSummary" class="summary-prose mb-3"></p>
+                <div id="githubSkillsSummary" class="mb-3"></div>
+                <div id="githubReposGrid" class="d-flex flex-column gap-3"></div>
+              </div>
+            </section>
+          </div>
+
+          <!-- ROUTE: HR DECISION & EMAIL -->
+          <div id="route-decision" class="route-subpanel d-none view-enter">
+            <section id="hrDecisionSection" class="studio-card studio-card-decision">
+              <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+                <div>
+                  <span class="section-kicker">Screening Action</span>
+                  <h3 class="section-title mb-1">HR Decision &amp; Candidate Email</h3>
+                  <p class="section-subtitle mb-0">
+                    Review extracted candidate details, choose a screening outcome to auto-draft an email, and send or copy.
+                  </p>
+                </div>
+                <span id="decisionStatusBadge" class="decision-badge d-none"></span>
+              </div>
+
+              <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                  <label for="candidateNameInput" class="studio-label">Candidate Name</label>
+                  <input id="candidateNameInput" type="text" class="form-control studio-input" placeholder="Auto-detected from resume" />
+                </div>
+                <div class="col-md-4">
+                  <label for="candidateEmailInput" class="studio-label">Candidate Email</label>
+                  <input id="candidateEmailInput" type="email" class="form-control studio-input font-mono-sm" placeholder="candidate@example.com" />
+                </div>
+                <div class="col-md-4">
+                  <label for="roleTitleInput" class="studio-label">Role Title <span class="label-opt">Optional</span></label>
+                  <input id="roleTitleInput" type="text" class="form-control studio-input" placeholder="e.g. Senior Backend Engineer" />
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+                <button id="selectCandidateBtn" type="button" class="btn btn-decision btn-decision-select" onclick="draftDecisionEmail('selected')">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>Select Candidate</span>
+                </button>
+
+                <button id="rejectCandidateBtn" type="button" class="btn btn-decision btn-decision-reject" onclick="draftDecisionEmail('rejected')">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                  <span>Not Selected</span>
+                </button>
+
+                <div id="draftLoading" class="d-flex align-items-center gap-2 d-none">
+                  <div class="spinner-border spinner-border-sm text-dark" role="status"></div>
+                  <span class="small text-muted-ink">Drafting email…</span>
+                </div>
+              </div>
+
+              <div class="email-composer-box">
+                <div class="mb-3">
+                  <label for="emailSubjectInput" class="studio-label">Subject</label>
+                  <input id="emailSubjectInput" type="text" class="form-control studio-input" placeholder="Click 'Select Candidate' or 'Not Selected' to generate a draft…" />
+                </div>
+
+                <div class="mb-3">
+                  <label for="emailBodyInput" class="studio-label">Email Body</label>
+                  <textarea id="emailBodyInput" class="form-control studio-input email-body-textarea" rows="7" placeholder="Generated shortlist invitation or constructive rejection feedback will appear here…"></textarea>
+                </div>
+
+                <div id="emailStatusBanner" class="email-status-banner d-none mb-3" role="alert"></div>
+
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                  <div class="d-flex flex-wrap align-items-center gap-2">
+                    <button id="sendEmailBtn" type="button" class="btn btn-obsidian rounded-pill px-4" onclick="sendDecisionEmail()">
+                      <span>Send Email</span>
+                    </button>
+
+                    <button id="copyEmailBtn" type="button" class="btn btn-outline-obsidian rounded-pill" onclick="copyDecisionEmail()">
+                      <span id="copyEmailLabel">Copy Email</span>
+                    </button>
+
+                    <a id="mailtoFallbackLink" href="#" class="btn btn-ghost-slate rounded-pill d-none" target="_blank" rel="noopener noreferrer">
+                      Open in Mail Client ↗
+                    </a>
+                  </div>
+
+                  <div id="sendEmailLoading" class="d-flex align-items-center gap-2 d-none">
+                    <div class="spinner-border spinner-border-sm text-dark" role="status"></div>
+                    <span class="small text-muted-ink">Sending…</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- ROUTE: AI ASSISTANT -->
+          <div id="route-assistant" class="route-subpanel d-none view-enter">
+            <section class="studio-card">
+              <div class="mb-3">
+                <span class="section-kicker">Interview Prep &amp; Q&amp;A</span>
+                <h3 class="section-title mb-0">Arthi AI Screening Assistant</h3>
+              </div>
+              <div class="input-group mb-3">
+                <input id="chatInput" class="form-control studio-input" placeholder="Ask about candidate fit, interview questions, or skill gaps…" />
+                <button id="sendBtn" class="btn btn-obsidian px-4" onclick="sendMessage()">Send</button>
+              </div>
+              <div id="chatLoading" class="text-muted-ink small mb-2 d-none">Thinking…</div>
+              <div id="chatBox" class="chat-window chat-window-tall"></div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/main.js"></script>
+</body>
+</html>

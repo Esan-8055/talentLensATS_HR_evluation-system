@@ -1,0 +1,23 @@
+# Environment & Secrets
+.env
+.env.*
+
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Uploaded Candidate Resumes & JDs (contains personal data)
+uploads/*
+!uploads/.gitkeep
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
