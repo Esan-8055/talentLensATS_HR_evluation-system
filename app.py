@@ -1,4 +1,4 @@
-from flask import Flask, Response, render_template, request, jsonify, session, stream_with_context
+from flask import Flask, Response, redirect, render_template, request, jsonify, session, stream_with_context, url_for
 from resume_parser import extract_text, extract_github_links_from_pdf, extract_candidate_info
 from email_utils import build_decision_email, send_decision_email
 from gemini_utils import (
@@ -9,6 +9,7 @@ from gemini_utils import (
     semantic_skill_matching,
 )
 from github_utils import analyze_github_projects, parse_github_input
+import hmac
 import json
 import re
 import uuid
@@ -16,6 +17,29 @@ import os
 
 app = Flask(__name__)
 app.secret_key = 'super-secret-key'
+
+AUTH_USERNAME = 'arthi'
+AUTH_PASSWORD = os.getenv('HR_LOGIN_PASSWORD', '12345678')
+_API_ENDPOINTS = {
+    'analyze',
+    'analyze_stream',
+    'analyze_github',
+    'select_candidate',
+    'draft_decision_email',
+    'send_decision_email_route',
+    'chat',
+}
+
+
+@app.before_request
+def require_login():
+    if request.endpoint in {'login', 'static'} or request.endpoint is None:
+        return None
+    if session.get('authenticated'):
+        return None
+    if request.endpoint in _API_ENDPOINTS:
+        return jsonify({'error': 'Authentication required. Please log in.'}), 401
+    return redirect(url_for('login'))
 
 UPLOAD_FOLDER = 'uploads'
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
@@ -169,6 +193,34 @@ def _evaluate_single_resume(resume_path, orig_filename, jd_text, manual_github):
         },
     }
     return result, store_entry
+
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if session.get('authenticated'):
+        return redirect(url_for('index'))
+
+    error = None
+    username_val = ''
+    if request.method == 'POST':
+        username_val = (request.form.get('username') or '').strip()
+        password_val = request.form.get('password') or ''
+        user_ok = hmac.compare_digest(username_val, AUTH_USERNAME)
+        pass_ok = hmac.compare_digest(password_val, AUTH_PASSWORD)
+        if user_ok and pass_ok:
+            session['authenticated'] = True
+            session['hr_user'] = AUTH_USERNAME
+            return redirect(url_for('index'))
+        error = 'Invalid username or password.'
+
+    return render_template('login.html', error=error, username=username_val)
+
+
+@app.route('/logout', methods=['GET', 'POST'])
+def logout():
+    session.pop('authenticated', None)
+    session.pop('hr_user', None)
+    return redirect(url_for('login'))
 
 
 @app.route('/')

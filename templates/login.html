@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign In — TalentLens HR Screening Studio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/style.css" />
+  <style>
+    .login-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+      background: radial-gradient(circle at top right, #EEF2FF 0%, #F8F9FC 48%, #FAF9F6 100%);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 2.15rem 2rem;
+      box-shadow: 0 18px 45px -20px rgba(11, 15, 25, 0.16);
+    }
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1.5rem;
+    }
+    .login-subtitle {
+      color: #64748B;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .password-wrap {
+      position: relative;
+    }
+    .password-toggle-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: #64748B;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.5rem;
+      cursor: pointer;
+    }
+    .password-toggle-btn:hover {
+      color: #0B0F19;
+    }
+  </style>
+</head>
+<body>
+  <main class="login-shell">
+    <section class="login-card view-enter">
+      <div class="login-brand">
+        <div class="saas-brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <div>
+          <span class="saas-brand-name d-block lh-1">talentlens</span>
+          <span class="studio-eyebrow" style="color:#64748B;">HR Screening Studio</span>
+        </div>
+      </div>
+
+      <h1 class="section-title mb-1">HR Sign In</h1>
+      <p class="login-subtitle">Sign in to evaluate candidate resumes, GitHub projects, and send HR decisions.</p>
+
+      {% if error %}
+      <div class="email-status-banner is-error mb-3" role="alert">
+        {{ error }}
+      </div>
+      {% endif %}
+
+      <form method="POST" action="/login" autocomplete="off">
+        <div class="mb-3">
+          <label for="usernameInput" class="studio-label">Username</label>
+          <input
+            id="usernameInput"
+            name="username"
+            type="text"
+            class="form-control studio-input"
+            value="{{ username or '' }}"
+            placeholder="Enter username"
+            required
+            autofocus
+          />
+        </div>
+
+        <div class="mb-4">
+          <label for="passwordInput" class="studio-label">Password</label>
+          <div class="password-wrap">
+            <input
+              id="passwordInput"
+              name="password"
+              type="password"
+              class="form-control studio-input pe-5"
+              placeholder="Enter password"
+              required
+            />
+            <button type="button" class="password-toggle-btn" onclick="togglePassword()">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-obsidian w-100 rounded-pill py-2 justify-content-center">
+          <span>Sign In to Workspace</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    function togglePassword() {
+      const input = document.getElementById('passwordInput');
+      const btn = document.querySelector('.password-toggle-btn');
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = 'Hide';
+      } else {
+        input.type = 'password';
+        btn.textContent = 'Show';
+      }
+    }
+  </script>
+</body>
+</html>
+

@@ -27,7 +27,6 @@ function navigateTo(route, updateHash = true) {
   const workspaceView = document.getElementById('results');
   const newEvalHeaderBtn = document.getElementById('newEvalHeaderBtn');
   const headerCandidatePill = document.getElementById('headerCandidatePill');
-  const headerDefaultBadge = document.getElementById('headerDefaultBadge');
 
   hide(intakeView);
   hide(analyzingView);
@@ -37,7 +36,6 @@ function navigateTo(route, updateHash = true) {
     show(intakeView);
     hide(newEvalHeaderBtn);
     hide(headerCandidatePill);
-    show(headerDefaultBadge);
   } else if (target === 'analyzing') {
     show(analyzingView);
     show(newEvalHeaderBtn);
@@ -45,7 +43,6 @@ function navigateTo(route, updateHash = true) {
     show(workspaceView);
     show(newEvalHeaderBtn);
     if (lastAnalysisData) {
-      hide(headerDefaultBadge);
       show(headerCandidatePill);
     }
 
